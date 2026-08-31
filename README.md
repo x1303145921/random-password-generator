@@ -8,14 +8,24 @@
 
 **双模式**　|　**加密级随机源**　|　**选择文件夹一键保存**　|　**零依赖单文件**
 
-[![版本](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.1.0-2ea44f)](https://github.com/x1303145921/random-password-generator/releases/latest)
+[![版本](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.2.0-2ea44f)](https://github.com/x1303145921/random-password-generator/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-blue)](./LICENSE)
 [![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%2010%2F11-0078d6)](https://github.com/x1303145921/random-password-generator#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)
 
 </div>
 
 > [!NOTE]
-> 借鉴自桌面旧版 Python CLI 密码生成器，重构为**浏览器网页工具**：无黑窗口、无需 Python、双击即用；同时保留命令行版（`src/cli/`）与 exe 便携版打包方式。
+> 借鉴自桌面旧版 Python CLI 密码生成器，重构为**浏览器网页工具**：无黑窗口、无需 Python、双击即用；同时保留命令行版（`src/cli/`）。
+
+## 📦 下载即用（Windows 10 / 11）
+
+| 方式 | 操作 |
+|---|---|
+| **便携包（推荐）** | 下载 `random-password-generator-portable-v1.2.0.zip`（仅 75 KB）→ 解压 → 双击 `启动随机密码生成器.vbs` 即用 |
+| **一键下载脚本** | 双击 `下载最新版.bat`（自动从 GitHub Releases 获取，含国内镜像加速） |
+| **桌面快捷方式** | 解压后双击 `安装到桌面.bat`，桌面生成带图标的快捷方式 |
+
+> 便携包解压后**无需安装、无需 Python、无需联网**，整个文件夹可随意移动、拷贝到 U 盘使用。
 
 ## ✨ 功能
 
@@ -36,12 +46,10 @@
 
 ## 🚀 快速开始（Windows）
 
-任选一种：
-
 | 方式 | 操作 |
 |---|---|
-| **快捷方式** | 双击桌面「随机密码生成器」快捷方式 |
-| **启动器** | 双击 `启动随机密码生成器.vbs`（自动用 Edge 打开，并静默修复 .html 关联） |
+| **便携包解压** | 解压 zip → 双击 `启动随机密码生成器.vbs`（无黑窗口，自动用 Edge 打开） |
+| **快捷方式** | 双击桌面「随机密码生成器」快捷方式（先跑一次 `安装到桌面.bat`） |
 | **直接打开** | 用浏览器打开 `src/index.html` |
 
 > 其他系统 / 浏览器：直接双击或拖入浏览器打开 `src/index.html` 即可（推荐 Edge / Chrome）。
@@ -61,16 +69,16 @@
 random-password-generator/
 ├── src/
 │   ├── index.html              ← 网页版主工具（单文件，双击即用）
-│   ├── launcher.vbs            ← 无窗口启动器（自动修复 .html 关联 + Edge 打开）
 │   └── cli/
 │       ├── password_generator.py   ← 命令行版（Python 3，标准库）
 │       └── run.bat                 ← 命令行版一键运行
 ├── assets/
 │   ├── icon.ico                ← 应用图标（多尺寸）
 │   └── icon.png
-├── 启动随机密码生成器.vbs       ← 根目录入口启动器
+├── 启动随机密码生成器.vbs       ← 便携启动器（自动定位网页 + 修复 .html 关联）
 ├── 安装到桌面.bat               ← 一键在桌面创建快捷方式图标
-├── 下载最新版.bat               ← 一键下载最新版（自动走国内镜像）
+├── 下载最新版.bat               ← 一键下载最新便携包（自动走国内镜像）
+├── random-password-generator-portable-v1.2.0.zip  ← 便携发布包（75 KB，解压即用）
 ├── README.md / README.txt / README.en.md
 ├── LICENSE（MIT）
 └── CHANGELOG.md
@@ -96,6 +104,8 @@ python src/cli/password_generator.py --phrase -w 4 --lang zh --save --name 我�
 ```bash
 python -m PyInstaller --onefile --console --name 随机密码生成器 src/cli/password_generator.py
 ```
+
+> 便携包仅包含网页版（最紧凑）；需要命令行版时，直接使用仓库源码 `src/cli/` 即可。
 
 ## 🤝 贡献
 

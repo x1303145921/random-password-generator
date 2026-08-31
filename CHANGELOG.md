@@ -2,6 +2,27 @@
 
 本项目的所有重要变更均记录在此文件中。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v1.2.0] - 2026-08-31
+
+### 🧰 下载即用体验升级（对标便携工具标准）
+
+#### 新增
+- **便携发布包** `random-password-generator-portable-v1.2.0.zip`（仅 75 KB）：解压即用，无需安装、无需 Python、无需联网；整个文件夹可随意移动 / U 盘携带
+- **THIRD-PARTY-NOTICES.txt**：第三方组件声明
+- **RELEASE.md**：发布指南（发版五步走）
+
+#### 优化
+- **启动器合并**：删除重复的 `src/launcher.vbs`，根目录 `启动随机密码生成器.vbs` 成为唯一入口；自动探测 `src/index.html` / `index.html` 两种目录布局
+- **浏览器探测增强**：Edge 32/64 位 + Chrome 系统级 / 用户级（LOCALAPPDATA）全覆盖，均找不到时兑底系统默认
+- **安装到桌面.bat**：重复安装时自动覆盖旧快捷方式，不再产生重复图标
+- **下载最新版.bat**：改为下载便携包（portable 命名），提示语更清晰
+
+## [v1.1.1] - 2026-08-31
+
+### 🧰 工具箱脚本补充
+- 新增 `安装到桌面.bat`（一键创建桌面快捷方式）、`下载最新版.bat`（一键下载 + 国内镜像兜底）、`README.txt`（小白快速说明）
+- 移除误解的复制版 bat
+
 ## [v1.1.0] - 2026-08-31
 
 ### 🐋 文件夹记忆优化（免重复选择）
@@ -39,4 +60,7 @@
 - 目录重组为开源形态：`src/`（网页版 + CLI）、`assets/`（图标）、根目录文档
 - CLI 版保留在 `src/cli/`（Python 标准库），exe 打包方式见 README
 
-[unreleased]: 待定
+[v1.2.0]: https://github.com/x1303145921/random-password-generator/compare/v1.1.1...v1.2.0
+[v1.1.1]: https://github.com/x1303145921/random-password-generator/compare/v1.1.0...v1.1.1
+[v1.1.0]: https://github.com/x1303145921/random-password-generator/compare/v1.0.0...v1.1.0
+[v1.0.0]: https://github.com/x1303145921/random-password-generator/releases/tag/v1.0.0

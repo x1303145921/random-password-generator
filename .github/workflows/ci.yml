@@ -31,6 +31,13 @@ jobs:
       - name: Check VBS files parse (basic)
         run: |
           # 仅确认文件存在且非空
-          for f in "src/launcher.vbs" "启动随机密码生成器.vbs"; do
-            test -s "$f" && echo "✓ $f OK" || { echo "✗ $f missing/empty"; exit 1; }
+          for f in "启动随机密码生成器.vbs" "README.txt" "RELEASE.md" "THIRD-PARTY-NOTICES.txt"; do
+            test -s "$f" && echo "OK $f" || { echo "MISSING/EMPTY $f"; exit 1; }
+          done
+
+      - name: Check portable package structure (docs)
+        run: |
+          # 便携包清单中的核心文件必须存在于仓库（zip 本身不入库）
+          for f in "src/index.html" "assets/icon.ico" "启动随机密码生成器.vbs" "安装到桌面.bat" "下载最新版.bat" "README.txt" "LICENSE"; do
+            test -s "$f" && echo "OK $f" || { echo "MISSING $f"; exit 1; }
           done

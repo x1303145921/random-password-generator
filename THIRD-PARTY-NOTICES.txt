@@ -1,0 +1,16 @@
+第三方组件声明 / Third-Party Notices
+====================================
+
+本项目（随机密码生成器）主体为零依赖实现：网页版仅使用浏览器标准 API（HTML / CSS / JavaScript），命令行版仅使用 Python 3 标准库（secrets / argparse / datetime 等）。以下组件仅参与可选的构建环节：
+
+1. PyInstaller（仅用于可选 CLI exe 打包）
+   - 用途：将 src/cli/password_generator.py 打包为独立 exe（src/cli/dist/）
+   - 许可：GPL-2.0-or-later with exceptions（https://pyinstaller.org/en/stable/license.html）
+   - 说明：PyInstaller 仅作打包工具使用，其代码不进入本项目源码；exe 产物按 PyInstaller 许可可自由分发
+
+2. 应用图标
+   - assets/ 下的图标为本项目原创设计，随项目以 MIT 许可发布
+
+3. 运行时零第三方依赖
+   - 网页版：无需任何 npm 包、CDN 资源或外部服务
+   - 命令行版：`python src/cli/password_generator.py` 直接运行，无 pip 依赖

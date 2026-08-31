@@ -6,7 +6,7 @@ A fully offline password generator — **random character passwords** and **pass
 
 **Dual modes**　|　**Cryptographically secure RNG**　|　**Pick-a-folder one-click save**　|　**Zero-dependency single file**
 
-[![Version](https://img.shields.io/badge/Version-v1.0.0-2ea44f)](https://github.com/x1303145921/random-password-generator/releases/latest)
+[![Version](https://img.shields.io/badge/Version-v1.2.0-2ea44f)](https://github.com/x1303145921/random-password-generator/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-blue)](./LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078d6)](https://github.com/x1303145921/random-password-generator#quick-start)
 
@@ -32,12 +32,22 @@ A fully offline password generator — **random character passwords** and **pass
 - **Save as…**: system dialog for full control (works in every browser)
 - Batch generation (1–10), one-click copy, light/dark theme, in-session history (memory only)
 
+## 📦 Download & run (Windows 10 / 11)
+
+| Method | Action |
+|---|---|
+| **Portable zip (recommended)** | Download `random-password-generator-portable-v1.2.0.zip` (only 75 KB) → unzip → double-click `启动随机密码生成器.vbs` |
+| **One-click updater** | Double-click `下载最新版.bat` (fetches from GitHub Releases with China mirror fallback) |
+| **Desktop shortcut** | After unzipping, run `安装到桌面.bat` to create an icon on the desktop |
+
+> No install, no Python, no internet needed. Move the whole folder anywhere — even a USB stick.
+
 ## 🚀 Quick Start (Windows)
 
 | Method | Action |
 |---|---|
-| **Shortcut** | Double-click the desktop "随机密码生成器" shortcut |
-| **Launcher** | Double-click `启动随机密码生成器.vbs` (opens with Edge, silently fixes the .html association) |
+| **Portable zip** | Unzip → double-click `启动随机密码生成器.vbs` (no console window, opens in Edge automatically) |
+| **Shortcut** | Double-click the desktop "随机密码生成器" shortcut (run `安装到桌面.bat` once first) |
 | **Direct** | Open `src/index.html` in a browser |
 
 > Other OS / browsers: open `src/index.html` directly (Edge / Chrome recommended).
@@ -57,12 +67,14 @@ A fully offline password generator — **random character passwords** and **pass
 random-password-generator/
 ├── src/
 │   ├── index.html              ← main web tool (single file)
-│   ├── launcher.vbs            ← silent launcher (fixes .html association + opens Edge)
 │   └── cli/
 │       ├── password_generator.py   ← CLI version (Python 3, stdlib only)
 │       └── run.bat
 ├── assets/icon.ico, icon.png
-├── 启动随机密码生成器.vbs       ← root launcher entry
+├── 启动随机密码生成器.vbs       ← portable launcher (auto-locates page, fixes .html association)
+├── 安装到桌面.bat               ← one-click desktop shortcut
+├── 下载最新版.bat               ← one-click downloader (China mirrors)
+├── random-password-generator-portable-v1.2.0.zip  ← release package (75 KB)
 ├── README.md / README.en.md
 ├── LICENSE (MIT)
 └── CHANGELOG.md
