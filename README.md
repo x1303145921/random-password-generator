@@ -69,7 +69,9 @@ random-password-generator/
 │   ├── icon.ico                ← 应用图标（多尺寸）
 │   └── icon.png
 ├── 启动随机密码生成器.vbs       ← 根目录入口启动器
-├── README.md / README.en.md
+├── 安装到桌面.bat               ← 一键在桌面创建快捷方式图标
+├── 下载最新版.bat               ← 一键下载最新版（自动走国内镜像）
+├── README.md / README.txt / README.en.md
 ├── LICENSE（MIT）
 └── CHANGELOG.md
 ```
