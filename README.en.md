@@ -1,0 +1,96 @@
+<div align="center">
+
+# 🔐 Random Password Generator
+
+A fully offline password generator — **random character passwords** and **passphrases** (memorable yet hard to guess), open and use instantly, no network required.
+
+**Dual modes**　|　**Cryptographically secure RNG**　|　**Pick-a-folder one-click save**　|　**Zero-dependency single file**
+
+[![Version](https://img.shields.io/badge/Version-v1.0.0-2ea44f)](https://github.com/x1303145921/random-password-generator/releases/latest)
+[![License](https://img.shields.io/badge/License-MIT-blue)](./LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078d6)](https://github.com/x1303145921/random-password-generator#quick-start)
+
+</div>
+
+> [!NOTE]
+> Rebuilt from an old Python CLI password generator into a **browser-based offline tool**: no terminal windows, no Python required, double-click to run. A CLI version (`src/cli/`) and an exe packaging guide are also included.
+
+## ✨ Features
+
+### Random character passwords
+- Length 4–64, toggle uppercase / lowercase / digits / symbols
+- Option to exclude ambiguous characters (`0 O 1 l I |`)
+- Real-time strength meter (very weak → very strong) + entropy (bits)
+
+### Passphrases (memorable, hard to guess)
+- 100+ common words per language (Chinese / English), 3–8 random words
+- Separators (`-` `_` space `.`), optional capitalize + trailing digit / symbol
+- Same strength & entropy scoring
+
+### Saving & productivity
+- **📁 Pick a folder + one-click save**: pick once, remembered; save with a click, custom filename
+- **Save as…**: system dialog for full control (works in every browser)
+- Batch generation (1–10), one-click copy, light/dark theme, in-session history (memory only)
+
+## 🚀 Quick Start (Windows)
+
+| Method | Action |
+|---|---|
+| **Shortcut** | Double-click the desktop "随机密码生成器" shortcut |
+| **Launcher** | Double-click `启动随机密码生成器.vbs` (opens with Edge, silently fixes the .html association) |
+| **Direct** | Open `src/index.html` in a browser |
+
+> Other OS / browsers: open `src/index.html` directly (Edge / Chrome recommended).
+
+> [!IMPORTANT]
+> The first time you use "选择文件夹" or "另存为…", the browser shows "This site can see your edits" — this is a **one-time permission** for local file access. Click "Allow" and it won't appear again (Edge / Chrome).
+
+## 🔒 Security
+
+- **Cryptographically secure RNG** via `crypto.getRandomValues`
+- **100% local**: single HTML file, zero network requests
+- **No auto-save**: files are written only when you explicitly save
+
+## 📁 Structure
+
+```
+random-password-generator/
+├── src/
+│   ├── index.html              ← main web tool (single file)
+│   ├── launcher.vbs            ← silent launcher (fixes .html association + opens Edge)
+│   └── cli/
+│       ├── password_generator.py   ← CLI version (Python 3, stdlib only)
+│       └── run.bat
+├── assets/icon.ico, icon.png
+├── 启动随机密码生成器.vbs       ← root launcher entry
+├── README.md / README.en.md
+├── LICENSE (MIT)
+└── CHANGELOG.md
+```
+
+## 🛠️ CLI (optional)
+
+```bash
+# 16-char random with upper/digits/symbols
+python src/cli/password_generator.py -l 16 -u -d -s
+
+# 5 English words, capitalized, underscore-separated
+python src/cli/password_generator.py --phrase -w 5 --lang en --capital --sep _
+
+# Save to a folder (auto-created)
+python src/cli/password_generator.py --phrase -w 4 --lang zh --save --name 我的密码 --dir D:\我的密码
+```
+
+Build exe (requires PyInstaller):
+
+```bash
+python -m PyInstaller --onefile --console --name 随机密码生成器 src/cli/password_generator.py
+```
+
+## 🤝 Contributing
+
+Issues and PRs welcome. Please read [CONTRIBUTING.md](./CONTRIBUTING.md) first.
+
+## 📄 License
+
+[MIT](./LICENSE) © 2026 Yan

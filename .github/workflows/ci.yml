@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check inline JS syntax (index.html)
+        run: node scripts/check-html.js
+
+      - name: Check Python CLI syntax
+        run: python -m py_compile src/cli/password_generator.py
+
+      - name: Check VBS files parse (basic)
+        run: |
+          # 仅确认文件存在且非空
+          for f in "src/launcher.vbs" "启动随机密码生成器.vbs"; do
+            test -s "$f" && echo "✓ $f OK" || { echo "✗ $f missing/empty"; exit 1; }
+          done

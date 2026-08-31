@@ -1,0 +1,14 @@
+# 构建产物（exe 等）不入库，走 GitHub Releases
+src/cli/dist/
+*.exe
+*.zip
+
+# 临时文件
+_*
+*.tmp
+*~
+
+# 系统文件
+Thumbs.db
+Desktop.ini
+.DS_Store
