@@ -213,6 +213,7 @@
   .folder-save{padding:0 18px; border-radius:12px}
   .folder-status{margin-top:8px; font-size:12.5px; color:var(--muted); min-height:18px}
   .folder-status .ok{color:#2fbf71; font-weight:600}
+        .folder-status .warn{color:#e6a23c; font-weight:600}
   .folder-status .err{color:var(--bad)}
 
   .batch{display:none; margin-top:18px}
@@ -386,7 +387,7 @@
   </section>
 
   <footer>
-    使用浏览器加密级随机源 <b>crypto.getRandomValues</b> · 全部在本地完成 · <b>v1.0.0</b><br>
+    使用浏览器加密级随机源 <b>crypto.getRandomValues</b> · 全部在本地完成 · <b>v1.1.0</b><br>
     快捷键：<span class="kbd">Enter</span> 生成 &nbsp;·&nbsp; <span class="kbd">Ctrl+C</span> 复制 &nbsp;·&nbsp; 点击密码框也可复制
   </footer>
 </div>
@@ -765,10 +766,31 @@ ${body}
       showToast("⚠️ 当前浏览器不支持选文件夹，请用「另存为…」");
       return;
     }
+    // ① 优先恢复上次持久化的文件夹（点击时带用户手势，重新授权直接成功，免开系统对话框）
+    try {
+      const h = await idb.get("folderHandle");
+      if (h && h.kind === "directory") {
+        let perm = "prompt";
+        try { perm = await h.queryPermission({ mode: "readwrite" }); } catch(e){}
+        if (perm !== "granted") {
+          try { perm = await h.requestPermission({ mode: "readwrite" }); } catch(e){}
+        }
+        if (perm === "granted") {
+          folderHandle = h; folderName = h.name;
+          await idb.set("folderHandle", h);
+          try { localStorage.setItem("pwdgen-lastfolder", h.name); } catch(e){}
+          updateFolderUI();
+          showToast("✅ 已恢复上次文件夹：" + h.name);
+          return;
+        }
+      }
+    } catch(e){}
+    // ② 兜底：打开系统文件夹选择器
     try {
       folderHandle = await window.showDirectoryPicker({ mode: "readwrite" });
       folderName = folderHandle.name;
       await idb.set("folderHandle", folderHandle);
+      try { localStorage.setItem("pwdgen-lastfolder", folderName); } catch(e){}
       updateFolderUI();
       showToast(`✅ 已选择文件夹：${folderName}`);
     } catch (e) {
@@ -849,14 +871,25 @@ ${body}
     try { localStorage.setItem("pwdgen-filename", $("fileName").value); } catch(e){}
   });
   (async () => {
-    // 恢复上次选择的文件夹（IndexedDB 存句柄，重新授权后免再选）
+    // 恢复上次选择的文件夹：授权仍在 → 直接恢复；待授权 → 提示一键恢复
     try {
       const h = await idb.get("folderHandle");
       if (h && h.kind === "directory") {
-        const perm = await h.queryPermission({ mode: "readwrite" });
+        let perm = "prompt";
+        try { perm = await h.queryPermission({ mode: "readwrite" }); } catch(e){}
         if (perm === "granted") {
           folderHandle = h; folderName = h.name; updateFolderUI();
+          showToast(`✅ 已恢复上次文件夹：${h.name}`);
+        } else {
+          try { localStorage.setItem("pwdgen-lastfolder", h.name); } catch(e){}
+          $("folderStatus").innerHTML =
+            `<span class="warn">上次文件夹「${escapeHtml(h.name)}」待重新授权 · 点「选择文件夹」即可恢复</span>`;
         }
+      } else {
+        try {
+          const n = localStorage.getItem("pwdgen-lastfolder");
+          if (n) $("folderStatus").textContent = "上次文件夹：「" + n + "」（需重新选择）";
+        } catch(e){}
       }
     } catch(e){}
     // 恢复上次的文件名

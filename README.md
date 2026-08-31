@@ -1,12 +1,14 @@
 <div align="center">
 
+<img src="assets/icon.png" alt="随机密码生成器" width="88">
+
 # 🔐 随机密码生成器 · Random Password Generator
 
 纯本地运行的离线密码工具——**随机字符密码** 与 **密码短语**（好记难猜）双模式，打开即用，全程不联网。
 
 **双模式**　|　**加密级随机源**　|　**选择文件夹一键保存**　|　**零依赖单文件**
 
-[![版本](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.0.0-2ea44f)](https://github.com/x1303145921/random-password-generator/releases/latest)
+[![版本](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.1.0-2ea44f)](https://github.com/x1303145921/random-password-generator/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-blue)](./LICENSE)
 [![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%2010%2F11-0078d6)](https://github.com/x1303145921/random-password-generator#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)
 
