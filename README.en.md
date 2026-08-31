@@ -39,27 +39,32 @@ A fully offline password generator — **random character passwords** and **pass
 | **Portable zip (recommended)** | Download `random-password-generator-portable-v1.2.0.zip` (only 75 KB) → unzip → double-click `启动随机密码生成器.vbs` |
 | **One-click updater** | Double-click `下载最新版.bat` (fetches from GitHub Releases with China mirror fallback) |
 | **Desktop shortcut** | After unzipping, run `安装到桌面.bat` to create an icon on the desktop |
+| **Direct** | Open `src/index.html` in a browser (works on any OS / browser) |
 
 > No install, no Python, no internet needed. Move the whole folder anywhere — even a USB stick.
 
-## 🚀 Quick Start (Windows)
+## 🖼️ Preview
 
-| Method | Action |
-|---|---|
-| **Portable zip** | Unzip → double-click `启动随机密码生成器.vbs` (no console window, opens in Edge automatically) |
-| **Shortcut** | Double-click the desktop "随机密码生成器" shortcut (run `安装到桌面.bat` once first) |
-| **Direct** | Open `src/index.html` in a browser |
-
-> Other OS / browsers: open `src/index.html` directly (Edge / Chrome recommended).
+<img src="assets/screenshot.png" alt="Preview" width="720">
 
 > [!IMPORTANT]
 > The first time you use "选择文件夹" or "另存为…", the browser shows "This site can see your edits" — this is a **one-time permission** for local file access. Click "Allow" and it won't appear again (Edge / Chrome).
 
 ## 🔒 Security
 
-- **Cryptographically secure RNG** via `crypto.getRandomValues`
+- **Cryptographically secure RNG** via `crypto.getRandomValues` (CLI uses Python `secrets`)
 - **100% local**: single HTML file, zero network requests
 - **No auto-save**: files are written only when you explicitly save
+
+## 🛠️ Tech stack
+
+| Component | Details |
+|---|---|
+| Web app | Pure HTML / CSS / vanilla JS, single file, no build step |
+| RNG | `crypto.getRandomValues` (cryptographically secure) |
+| Folder memory | `showDirectoryPicker` + IndexedDB (graceful fallback) |
+| Launcher | VBS → Edge / Chrome, silently fixes broken `.html` association (HKCU, reversible) |
+| CLI | Python 3 stdlib (`secrets` / `argparse`), no third-party deps |
 
 ## 📁 Structure
 
@@ -70,14 +75,17 @@ random-password-generator/
 │   └── cli/
 │       ├── password_generator.py   ← CLI version (Python 3, stdlib only)
 │       └── run.bat
-├── assets/icon.ico, icon.png
+├── assets/icon.ico, icon.png, screenshot.png
 ├── 启动随机密码生成器.vbs       ← portable launcher (auto-locates page, fixes .html association)
 ├── 安装到桌面.bat               ← one-click desktop shortcut
 ├── 下载最新版.bat               ← one-click downloader (China mirrors)
+├── scripts/check-html.js       ← inline-JS syntax check (CI)
+├── .github/workflows/ci.yml    ← CI: syntax checks (HTML / Python / VBS)
 ├── random-password-generator-portable-v1.2.0.zip  ← release package (75 KB)
 ├── README.md / README.en.md
-├── LICENSE (MIT)
-└── CHANGELOG.md
+├── CHANGELOG.md / RELEASE.md
+├── CONTRIBUTING.md / SECURITY.md / THIRD-PARTY-NOTICES.txt
+└── LICENSE (MIT)
 ```
 
 ## 🛠️ CLI (optional)
